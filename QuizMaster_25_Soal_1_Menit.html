@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizMaster - General Knowledge Quiz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1a2854,#080d20 65%);color:#f4f7ff;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px}
+header{width:min(760px,100%);display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0 24px;font-weight:bold;letter-spacing:1px}.brand{font-size:20px}.brand span,h1 span{color:#42e8ff}.tag{font-size:10px;color:#aeb9d8}
+main{width:min(700px,100%)}.panel{background:linear-gradient(145deg,#172344,#101831);border:1px solid #344875;border-radius:20px;padding:clamp(22px,5vw,44px);box-shadow:0 20px 60px #0008}
+.center{text-align:center}.hidden{display:none}.eyebrow{color:#42e8ff;font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:16px 0}p{color:#aeb9d8;line-height:1.7}.features{display:flex;justify-content:center;gap:12px;margin:28px 0}.feature,.stat{background:#ffffff0d;border:1px solid #ffffff18;border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:5px;min-width:90px}.feature strong,.stat strong{font-size:22px;color:#42e8ff}.feature span,.stat span{font-size:11px;color:#aeb9d8}
+button{font:inherit}.primary{border:0;border-radius:10px;padding:15px 25px;background:linear-gradient(100deg,#42e8ff,#9875ff);font-weight:bold;letter-spacing:1px;color:#081126;cursor:pointer}.credit{border-top:1px solid #ffffff20;margin-top:30px;padding-top:18px;display:flex;flex-direction:column;gap:6px}.credit small{color:#42e8ff;letter-spacing:2px}.credit span{font-size:13px;color:#aeb9d8}
+.quiz-head{display:flex;justify-content:space-between;color:#b9c5e3;font-size:12px;font-weight:bold}.timer{color:#42e8ff}.progress{height:6px;background:#ffffff1a;border-radius:9px;margin:18px 0 28px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#42e8ff,#9875ff);width:0%}
+h2{font-size:clamp(20px,4vw,27px);line-height:1.4}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{background:#ffffff0d;color:#f4f7ff;border:1px solid #ffffff25;border-radius:10px;padding:16px;text-align:left;cursor:pointer;min-height:55px}.answer:hover:not(:disabled){border-color:#42e8ff}.answer:disabled{cursor:default}.answer.correct{border-color:#38e6a1;background:#38e6a122}.answer.wrong{border-color:#ff7896;background:#ff789622}.feedback{min-height:30px;margin-top:14px;font-size:13px;font-weight:bold}.scoreline{border-top:1px solid #ffffff20;padding-top:15px;display:flex;justify-content:space-between;color:#aeb9d8;font-size:12px}.scoreline strong{color:#42e8ff;font-size:18px}
+.final-score{font-size:56px;color:#42e8ff;font-weight:bold;margin:18px}.stats{display:flex;justify-content:center;gap:12px;margin:24px 0}.result-credit{font-size:11px;color:#aeb9d8;margin-top:25px}
+footer{color:#68779d;font-size:10px;letter-spacing:2px;margin:25px 0}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}.answers{grid-template-columns:1fr}.features{gap:7px}.feature{min-width:0;flex:1}.stats{gap:7px}.stat{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand">Q <span>QUIZMASTER</span></div><div class="tag">GENERAL KNOWLEDGE • GAME MODE</div></header>
+<main>
+<section id="home" class="panel center">
+<div class="eyebrow">WELCOME TO THE CHALLENGE</div>
+<h1>Test Your <span>Knowledge.</span></h1>
+<p>Siap menguji pengetahuan umum kamu? Jawab 25 pertanyaan dalam 1 menit dan raih skor tertinggi!</p>
+<div class="features"><div class="feature"><strong>25</strong><span>Questions</span></div><div class="feature"><strong>60s</strong><span>Total time</span></div><div class="feature"><strong>250</strong><span>Max points</span></div></div>
+<button class="primary" id="start">START QUIZ →</button>
+<div class="credit"><small>PROJECT BY</small><strong>Khosy Rayhan Qhaleansyah</strong><span>Class IX A · MTs Mabadi'ul Ihsan</span></div>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="quiz-head"><span id="counter">QUESTION 1 / 25</span><span class="timer"><span id="time">60</span>s</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="eyebrow">GENERAL KNOWLEDGE</div>
+<h2 id="question"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="scoreline"><span>YOUR SCORE</span><strong id="score">0</strong></div>
+</section>
+<section id="result" class="panel center hidden">
+<div class="eyebrow">CHALLENGE COMPLETED</div><h1>Quiz <span>Finished!</span></h1><p>Ini hasil QuizMaster kamu.</p>
+<div class="final-score"><span id="final">0</span><div style="font-size:12px;color:#aeb9d8">/ 100 POINTS</div></div>
+<div class="stats"><div class="stat"><strong id="correct">0</strong><span>Correct</span></div><div class="stat"><strong id="wrong">0</strong><span>Incorrect</span></div><div class="stat"><strong id="accuracy">0%</strong><span>Accuracy</span></div></div>
+<button class="primary" id="again">PLAY AGAIN ↻</button>
+<div class="result-credit">PROJECT BY <strong>Khosy Rayhan Qhaleansyah</strong><br>Class IX A · MTs Mabadi'ul Ihsan</div>
+</section>
+</main>
+<footer>QUIZMASTER — LEARN • PLAY • GROW</footer>
+<script>
+const questions=[
+{q:"What is the largest planet in our solar system?",a:["Earth","Jupiter","Mars","Venus"],c:1},
+{q:"Which country is famous for the Eiffel Tower?",a:["Italy","Japan","France","Brazil"],c:2},
+{q:"How many continents are there on Earth?",a:["Five","Six","Seven","Eight"],c:2},
+{q:"What is the chemical symbol for water?",a:["CO₂","H₂O","O₂","NaCl"],c:1},
+{q:"Which animal is known as the King of the Jungle?",a:["Tiger","Elephant","Lion","Giraffe"],c:2},
+{q:"What is the capital city of Japan?",a:["Seoul","Tokyo","Beijing","Bangkok"],c:1},
+{q:"Which planet is known as the Red Planet?",a:["Mars","Saturn","Mercury","Neptune"],c:0},
+{q:"How many sides does a hexagon have?",a:["Five","Six","Seven","Eight"],c:1},
+{q:"Which ocean is the largest?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
+{q:"What do bees make?",a:["Milk","Honey","Silk","Wax only"],c:1},
+{q:"Which gas do plants absorb from the atmosphere?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2},
+{q:"What is the boiling point of water at sea level?",a:["50°C","75°C","100°C","150°C"],c:2},
+{q:"Which is the fastest land animal?",a:["Cheetah","Horse","Leopard","Lion"],c:0},
+{q:"How many days are there in a leap year?",a:["364","365","366","367"],c:2},
+{q:"Which language is primarily spoken in Brazil?",a:["Spanish","Portuguese","French","English"],c:1},
+{q:"What is the closest star to Earth?",a:["Sirius","The Sun","Polaris","Proxima Centauri"],c:1},
+{q:"Which organ pumps blood around the human body?",a:["Lungs","Brain","Heart","Liver"],c:2},
+{q:"What is the largest mammal in the world?",a:["African elephant","Blue whale","Giraffe","Hippopotamus"],c:1},
+{q:"How many degrees are in a right angle?",a:["45","90","180","360"],c:1},
+{q:"Which country is home to the Great Pyramids of Giza?",a:["Mexico","Greece","Egypt","India"],c:2},
+{q:"What is the freezing point of water in Celsius?",a:["0°C","10°C","32°C","100°C"],c:0},
+{q:"Which instrument has keys, pedals, and strings?",a:["Flute","Drum","Piano","Trumpet"],c:2},
+{q:"What is the main source of energy for Earth?",a:["The Moon","The Sun","Wind","The ocean"],c:1},
+{q:"Which shape has three sides?",a:["Square","Triangle","Pentagon","Circle"],c:1},
+{q:"Which planet is famous for its rings?",a:["Venus","Saturn","Mercury","Earth"],c:1}
+];
+
+const $=id=>document.getElementById(id);
+let index=0,score=0,right=0,wrong=0,remaining=60,timer=null,locked=false,ended=false;
+
+function startQuiz(){
+  clearInterval(timer);
+  $("home").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  index=score=right=wrong=0;
+  remaining=60;
+  locked=false;
+  ended=false;
+  $("score").textContent=0;
+  $("time").textContent=remaining;
+  showQuestion();
+  timer=setInterval(()=>{
+    if(ended)return;
+    remaining--;
+    $("time").textContent=remaining;
+    if(remaining<=0)showResult();
+  },1000);
+}
+
+function showQuestion(){
+  if(ended)return;
+  locked=false;
+  $("feedback").textContent="";
+  $("counter").textContent=`QUESTION ${index+1} / ${questions.length}`;
+  $("bar").style.width=`${index/questions.length*100}%`;
+  const item=questions[index];
+  $("question").textContent=item.q;
+  $("answers").innerHTML="";
+  item.a.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.textContent=String.fromCharCode(65+i)+". "+answer;
+    b.addEventListener("click",()=>choose(i));
+    $("answers").appendChild(b);
+  });
+}
+
+function choose(selected){
+  if(locked||ended)return;
+  locked=true;
+  const item=questions[index];
+  [...$("answers").children].forEach((b,i)=>{
+    b.disabled=true;
+    if(i===item.c)b.classList.add("correct");
+    if(i===selected&&selected!==item.c)b.classList.add("wrong");
+  });
+  if(selected===item.c){
+    score+=10;
+    right++;
+    $("feedback").textContent="✓ Correct! +10 points";
+    $("feedback").style.color="#38e6a1";
+  }else{
+    wrong++;
+    $("feedback").textContent="Not quite! Correct answer is highlighted.";
+    $("feedback").style.color="#ff91aa";
+  }
+  $("score").textContent=score;
+  $("bar").style.width=`${(index+1)/questions.length*100}%`;
+  setTimeout(()=>{
+    if(ended)return;
+    index++;
+    if(index<questions.length)showQuestion();
+    else showResult();
+  },700);
+}
+
+function showResult(){
+  if(ended)return;
+  ended=true;
+  clearInterval(timer);
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  const unanswered=questions.length-index-(locked?1:0);
+  const totalWrong=Math.max(wrong,questions.length-right);
+  $("final").textContent=score;
+  $("correct").textContent=right;
+  $("wrong").textContent=totalWrong;
+  $("accuracy").textContent=Math.round(right/questions.length*100)+"%";
+  $("bar").style.width="100%";
+}
+
+$("start").addEventListener("click",startQuiz);
+$("again").addEventListener("click",startQuiz);
+</script>
+</body>
+</html>
